@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Alzahad Nowshad - A/B Test Simulator & Analyser Project">
+  <title>Alzahad Nowshad - A/B Test Simulator &amp; Analyser</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .project-hero { text-align: center; margin-bottom: 3rem; }
+    .project-header { display: inline-flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+    .project-icon-large { width: 60px; height: 60px; background: var(--gradient-accent); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 15px rgba(255, 0, 110, 0.3); }
+    .project-links { display: flex; gap: 1rem; justify-content: center; margin-top: 2rem; }
+    .results-grid { display: grid; gap: 3rem; margin-top: 2rem; }
+    .result-item { display: grid; gap: 1.5rem; }
+    .result-image { width: 100%; max-width: 900px; margin: 0 auto; border-radius: var(--radius-lg); border: 2px solid var(--glass-border); background: white; padding: 1rem; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); }
+    .result-image img { width: 100%; height: auto; display: block; border-radius: var(--radius-sm); }
+    .result-description { color: var(--text-secondary); line-height: 1.8; padding: 0 1rem; }
+    .metric-card { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin: 2rem 0; }
+    .metric-value { font-size: 2rem; font-weight: 700; background: var(--gradient-accent); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 0.5rem; }
+    .metric-label { font-size: 0.9rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+    /* Glassmorphic Card Base Style */
+    .glass-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      transition: all 0.3s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 242, 0, 0.3);
+      box-shadow: 0 8px 30px rgba(255, 242, 0, 0.15);
+    }
+
+    /* Metric items with glass effect */
+    .metric-item {
+      text-align: center;
+      padding: 1.5rem;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      transition: all 0.3s ease;
+    }
+
+    .metric-item:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 242, 0, 0.3);
+      box-shadow: 0 8px 30px rgba(255, 242, 0, 0.15);
+    }
+
+    /* Technology tags hover effect */
+    .tech-tag {
+      padding: 0.5rem 1rem;
+      background: rgba(255, 242, 0, 0.1);
+      border: 1px solid var(--color-accent-magenta);
+      color: var(--color-accent-magenta);
+      border-radius: var(--radius-sm);
+      transition: all 0.3s ease;
+      display: inline-block;
+    }
+
+    .tech-tag:hover {
+      background: rgba(255, 242, 0, 0.2);
+      border-color: rgba(255, 242, 0, 0.5);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(255, 242, 0, 0.1);
+    }
+    @media (max-width: 768px) { .result-description { padding: 0; } }
+  </style>
+</head>
+<body>
+  <div class="background-animation">
+    <div class="geometric-shape shape-1"></div>
+    <div class="geometric-shape shape-2"></div>
+    <div class="geometric-shape shape-3"></div>
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+  </div>
+  <nav>
+    <div class="nav-container">
+      <a href="index.html" class="logo">Alzahad</a>
+      <div class="menu-toggle"><span></span><span></span><span></span></div>
+      <ul class="nav-links">
+        <li><a href="index.html">About</a></li>
+        <li><a href="work-experience.html">Experience</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="skills.html">Skills</a></li>
+        <li><a href="certifications.html">Certifications</a></li>
+        <li><a href="resume.html">Resume</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main>
+    <div class="container">
+      <div class="project-hero fade-in">
+        <div class="project-header">
+          <div class="project-icon-large">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+              <line x1="12" y1="2" x2="12" y2="22"/>
+              <rect x="3" y="12" width="5" height="8" rx="1"/>
+              <rect x="16" y="6" width="5" height="14" rx="1"/>
+            </svg>
+          </div>
+          <h1 class="section-title" style="margin: 0;">A/B Test Simulator &amp; Analyser</h1>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/zahade/ab-test-simulator" target="_blank" class="btn btn-primary">
+            <span style="display: flex; align-items: center; gap: 0.5rem;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+              </svg>
+              View on GitHub
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <section class="fade-in">
+        <div class="glass-card" style="margin-bottom: 2rem;">
+            <h2 style="font-size: 1.75rem; margin-bottom: 1rem; color: var(--text-primary);">Project Objective</h2>
+            <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 1rem;">
+              The objective of this project was to build an end-to-end A/B testing framework that takes a business question from hypothesis design all the way to a ship-or-don't-ship recommendation, using rigorous statistics on real e-commerce data. The business question: a UK online gift wholesaler wants to know whether a "We miss you, 10% off your next order" win-back email brings past customers back to buy again.
+            </p>
+            <p style="color: var(--text-secondary); line-height: 1.8;">
+              Public datasets don't contain real experiments, so the project simulates one on real customers. It randomly splits them into control and treatment groups, injects a known "ground truth" treatment effect, and then analyses the result blind, exactly as it would a live test. Because the true effect is known, the project goes a step further than a typical analysis: it proves the statistical methods actually work by measuring false-positive rates, statistical power, and how often the full decision process reaches the right call.
+            </p>
+        </div>
+      </section>
+
+      <section class="fade-in">
+        <div class="glass-card" style="margin-bottom: 2rem;">
+            <h2 style="font-size: 1.75rem; margin-bottom: 1rem; color: var(--text-primary);">Project Description</h2>
+            <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 1rem;">
+              The pipeline starts with the UCI Online Retail dataset: 541,909 real transactions from December 2010 to December 2011. After an audited cleaning step (removing rows with no customer ID, cancellations, invalid prices and duplicates), the transactions are reshaped into a customer-level experiment table. Customers who bought between December 2010 and August 2011 form the eligible population of 3,317 customers, with their past spend, order count and recency recorded as pre-experiment covariates. Outcomes (whether they bought again, revenue, and average order value) are measured over a 91-day test window from September to November 2011.
+            </p>
+            <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 1rem;">
+              The experiment is designed before any results are examined. Repurchase rate is the primary metric, revenue per customer is secondary, and average order value is a guardrail that must not fall by more than 5%. A power analysis on the fixed population showed the test can detect a 4.8 percentage-point change in repurchase rate, while revenue would need a 49% lift to be detectable because the top 1% of customers generate 35% of revenue. That finding drove the choice of primary metric. CUPED variance reduction and winsorisation were then used to make the revenue metric more sensitive.
+            </p>
+            <p style="color: var(--text-secondary); line-height: 1.8;">
+              Before trusting any results, the method itself is validated: 1,000 A/A tests confirm a correct ~5% false-positive rate, and a peeking simulation shows how checking results early inflates false positives from 4.7% to 20%. The experiment includes a sample ratio mismatch check, covariate balance checks, two-proportion z-tests, chi-square, Welch t-tests, Mann-Whitney U, bootstrap confidence intervals and Holm multiple-testing correction, with pre-registered decision rules turning the statistics into a verdict. The code is packaged as an installable Python library with a command-line tool, a fully executed Jupyter notebook, and 19 unit tests running automatically on GitHub Actions.
+            </p>
+        </div>
+      </section>
+
+      <section class="fade-in">
+        <h2 class="section-title">Key Achievements</h2>
+        <div class="metric-card">
+          <div class="metric-item"><div class="metric-value">541K</div><div class="metric-label">Real Transactions Analysed</div></div>
+          <div class="metric-item"><div class="metric-value">+5.5pp</div><div class="metric-label">Repurchase Lift Detected</div></div>
+          <div class="metric-item"><div class="metric-value">66%</div><div class="metric-label">Variance Reduction with CUPED</div></div>
+          <div class="metric-item"><div class="metric-value">750</div><div class="metric-label">Simulated Experiments Validated</div></div>
+          <div class="metric-item"><div class="metric-value">0%</div><div class="metric-label">Harmful Changes Shipped</div></div>
+          <div class="metric-item"><div class="metric-value">19</div><div class="metric-label">Automated Unit Tests</div></div>
+        </div>
+      </section>
+
+      <section class="fade-in">
+        <div class="glass-card" style="margin-bottom: 3rem;">
+          <h2 style="font-size: 1.75rem; margin-bottom: 1.5rem; color: var(--text-primary);">Technologies &amp; Methods</h2>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">Pandas</span>
+            <span class="tech-tag">NumPy</span>
+            <span class="tech-tag">SciPy</span>
+            <span class="tech-tag">statsmodels</span>
+            <span class="tech-tag">Matplotlib</span>
+            <span class="tech-tag">Jupyter Notebook</span>
+            <span class="tech-tag">pytest</span>
+            <span class="tech-tag">GitHub Actions</span>
+            <span class="tech-tag">Hypothesis Testing</span>
+            <span class="tech-tag">Power Analysis</span>
+            <span class="tech-tag">CUPED</span>
+            <span class="tech-tag">Monte Carlo Simulation</span>
+            <span class="tech-tag">Bootstrap</span>
+            <span class="tech-tag">Multiple Testing Correction</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="fade-in">
+        <h2 class="section-title">Results &amp; Visualizations</h2>
+        <div class="results-grid">
+
+          <!-- Result 1: Data Cleaning & EDA -->
+          <div class="fade-in">
+            <div class="glass-card">
+                <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--text-primary);">1. Data Cleaning &amp; Exploratory Analysis</h3>
+                <div class="result-image">
+                  <img src="assets/images/ab-test/01_eda.png"
+                      alt="Data Cleaning and Exploratory Analysis"
+                      style="max-width: 100%; height: auto; margin: 0 auto; display: block;">
+                </div>
+                <div class="result-description">
+                  <p><strong>Description:</strong> Three-panel exploratory analysis of the 3,317 eligible customers after cleaning the raw 541,909 transactions down to 392,692 valid rows (removing 135,080 rows with no customer ID, 8,905 cancellations, 40 invalid prices and 5,192 duplicates). The left panel shows the baseline repurchase rate: 56.4% of customers buy again in the 91-day test window without any intervention. The middle panel plots revenue per buyer on a log scale, revealing an extremely heavy-tailed distribution driven by wholesale customers, where the top 1% of customers generate 35% of window revenue. The right panel shows a strong relationship between pre-period and test-window revenue (correlation 0.82). These three findings shaped the entire experiment design: a high base rate makes repurchase an efficient primary metric, the heavy tail makes revenue noisy, and the strong past-to-future correlation makes CUPED variance reduction worthwhile.</p>
+                </div>
+            </div>
+          </div>
+
+          <!-- Result 2: MDE Table -->
+          <div class="fade-in">
+            <div class="glass-card">
+                <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--text-primary);">2. Power Analysis &amp; Minimum Detectable Effect</h3>
+                <div class="result-image">
+                  <img src="assets/images/ab-test/02_mde_table.png"
+                      alt="Minimum Detectable Effect Table"
+                      style="max-width: 70%; height: auto; margin: 0 auto; display: block;">
+                </div>
+                <div class="result-description">
+                  <p><strong>Description:</strong> Minimum Detectable Effect (MDE) table answering the key design question for a fixed population: with roughly 1,650 customers per group at 80% power and α = 0.05, what is the smallest effect the test can reliably detect? For repurchase rate (baseline 56.4%), the MDE is 4.8 percentage points, or 9% relative, which is a realistic effect for a discount email. Raw revenue per customer (baseline £776) would need a £382 lift, or 49%, to be detectable, which is unrealistic. Applying CUPED with pre-period revenue cuts this to 28%, winsorising at the 99th percentile cuts it to 20%, and combining both brings it down to 13%. This table is the reason repurchase rate was chosen as the primary metric: the test is well powered for conversion, while revenue results can only be treated as directional.</p>
+                </div>
+            </div>
+          </div>
+
+          <!-- Result 3: Power Curve -->
+          <div class="fade-in">
+            <div class="glass-card">
+                <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--text-primary);">3. Power Curve: Formula vs Simulation</h3>
+                <div class="result-image">
+                  <img src="assets/images/ab-test/03_power_curve.png"
+                      alt="Power Curve"
+                      style="max-width: 70%; height: auto; margin: 0 auto; display: block;">
+                </div>
+                <div class="result-description">
+                  <p><strong>Description:</strong> Power curve comparing the analytical sample-size formula (blue line) against empirical power from simulation (red dots), where 300 experiments were run at each true effect size from 0 to +8 percentage points on the real customer data. The simulated detection rates track the formula closely across the whole range: around 5% at no effect (the false-positive rate), about 40% at +3pp, and crossing the 80% power target (dotted line) at +5pp before reaching nearly 100% at +8pp. This validates that the textbook power calculation holds on real, messy e-commerce data, so the sample-size and MDE figures used to design the experiment can be trusted rather than assumed.</p>
+                </div>
+            </div>
+          </div>
+
+          <!-- Result 4: A/A Tests -->
+          <div class="fade-in">
+            <div class="glass-card">
+                <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--text-primary);">4. A/A Tests: Validating the False-Positive Rate</h3>
+                <div class="result-image">
+                  <img src="assets/images/ab-test/04_aa_tests.png"
+                      alt="A/A Test P-value Distributions"
+                      style="max-width: 100%; height: auto; margin: 0 auto; display: block;">
+                </div>
+                <div class="result-description">
+                  <p><strong>Description:</strong> P-value distributions from 1,000 A/A tests, where customers were randomly split into two groups with no treatment applied. If the testing pipeline is sound, p-values should be uniformly distributed (the dashed red line) and about 5% should fall below 0.05 purely by chance. All three tests pass this check: the two-proportion z-test on repurchase rate, the Welch t-test on revenue, and the CUPED-adjusted Welch t-test all produce flat histograms with false-positive rates close to the nominal 5%. This confirms the Welch t-test remains valid on heavily skewed revenue data at this sample size, and that CUPED adjustment does not introduce bias. Validating the method before running the real experiment is a step many analyses skip, and it is what makes the later results trustworthy.</p>
+                </div>
+            </div>
+          </div>
+
+          <!-- Result 5: Peeking -->
+          <div class="fade-in">
+            <div class="glass-card">
+                <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--text-primary);">5. The Cost of Peeking at Results</h3>
+                <div class="result-image">
+                  <img src="assets/images/ab-test/05_peeking.png"
+                      alt="Peeking Simulation"
+                      style="max-width: 70%; height: auto; margin: 0 auto; display: block;">
+                </div>
+                <div class="result-description">
+                  <p><strong>Description:</strong> Simulation demonstrating one of the most common real-world A/B testing mistakes: checking results repeatedly and stopping as soon as p &lt; 0.05. Across 4,000 A/A tests (where no real effect exists), each checked at 10 evenly spaced interim points, the false-positive rate climbs steadily with each additional peek. With a single pre-planned look at the end, the false-positive rate is 4.7%, matching the intended 5%. With 10 peeks, it rises to 20.3%, meaning one in five "winning" tests would be pure noise. Based on this, the experiment uses a single pre-planned analysis at the end of the 91-day window. If early stopping were a business requirement, the correct fix would be a sequential design with alpha spending, not ad-hoc peeking.</p>
+                </div>
+            </div>
+          </div>
+
+          <!-- Result 6: SRM & Balance -->
+          <div class="fade-in">
+            <div class="glass-card">
+                <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--text-primary);">6. Randomisation Checks: SRM &amp; Covariate Balance</h3>
+                <div class="result-image">
+                  <img src="assets/images/ab-test/06_srm_balance.png"
+                      alt="SRM and Covariate Balance Checks"
+                      style="max-width: 70%; height: auto; margin: 0 auto; display: block;">
+                </div>
+                <div class="result-description">
+                  <p><strong>Description:</strong> Two randomisation checks performed before looking at any outcome. The Sample Ratio Mismatch (SRM) check uses a chi-square goodness-of-fit test on group sizes: 1,636 control and 1,681 treatment customers against an expected 50/50 split gives p = 0.43, so no mismatch is detected and the assignment process is working correctly. A failed SRM check would invalidate every downstream result. The covariate balance table then compares pre-experiment characteristics between groups using the standardised mean difference (SMD). All four covariates (past revenue, past orders, days since last purchase, and UK share) have |SMD| well under the 0.1 threshold, with the largest at 0.05. This confirms randomisation produced comparable groups, so any difference in outcomes can be attributed to the treatment rather than pre-existing differences.</p>
+                </div>
+            </div>
+          </div>
+
+          <!-- Result 7: Results Table -->
+          <div class="fade-in">
+            <div class="glass-card">
+                <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--text-primary);">7. Statistical Test Results</h3>
+                <div class="result-image">
+                  <img src="assets/images/ab-test/07_results_table.png"
+                      alt="Statistical Test Results"
+                      style="max-width: 100%; height: auto; margin: 0 auto; display: block;">
+                </div>
+                <div class="result-description">
+                  <p><strong>Description:</strong> Full statistical results for all three decision metrics. For the primary metric, repurchase rate rose from 56.2% in control to 61.6% in treatment, a lift of 5.5 percentage points (95% CI: +2.1 to +8.8pp, p = 0.0014). The chi-square test gives an identical p-value, as expected mathematically for a 2x2 table (chi-square equals the z-statistic squared), which serves as a built-in correctness check. Revenue per customer rose from £764 to £847, but the plain Welch t-test is far from significant (p = 0.54) because of the heavy tail. CUPED narrows the confidence interval substantially (p = 0.21) but not enough to reach significance, while Mann-Whitney U is significant (p = 0.0007) because it captures the shift from extra converters rather than mean spend. The average order value guardrail moved only −2.2% (p = 0.65), with no evidence of harm. Showing several tests on the same metric highlights how method choice affects conclusions on skewed data.</p>
+                </div>
+            </div>
+          </div>
+
+          <!-- Result 8: Effect Estimates Chart -->
+          <div class="fade-in">
+            <div class="glass-card">
+                <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--text-primary);">8. Effect Estimates with Confidence Intervals</h3>
+                <div class="result-image">
+                  <img src="assets/images/ab-test/08_results_chart.png"
+                      alt="Effect Estimates with Confidence Intervals"
+                      style="max-width: 100%; height: auto; margin: 0 auto; display: block;">
+                </div>
+                <div class="result-description">
+                  <p><strong>Description:</strong> Two-panel view of the experiment outcome. The left panel overlays the revenue distribution per buyer for control and treatment on a log scale: the two distributions are nearly identical in shape, showing the discount did not meaningfully change how much each buyer spends. The right panel is a forest plot of relative effect estimates with 95% confidence intervals, where blue points are statistically significant and grey points are not. Repurchase rate shows a clear positive effect with an interval entirely above zero. The raw revenue estimate has a very wide interval spanning from roughly −25% to +45%, CUPED visibly narrows it, and winsorised revenue becomes significant. The average order value interval is centred just below zero and comfortably includes it. This chart summarises the key message at a glance: conversion is clearly up, revenue is probably up but uncertain, and spend per order is unharmed.</p>
+                </div>
+            </div>
+          </div>
+
+          <!-- Result 9: Business Recommendation -->
+          <div class="fade-in">
+            <div class="glass-card">
+                <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--text-primary);">9. Business Recommendation</h3>
+                <div class="result-image">
+                  <img src="assets/images/ab-test/09_recommendation.png"
+                      alt="Business Recommendation"
+                      style="max-width: 70%; height: auto; margin: 0 auto; display: block;">
+                </div>
+                <div class="result-description">
+                  <p><strong>Description:</strong> The final business recommendation generated from the pre-registered decision rules, written for a non-technical stakeholder. The verdict is SHIP: the win-back email lifted the 91-day repurchase rate from 56.2% to 61.6%, which translates to roughly 181 additional returning customers per quarter across the 3,317 eligible customers. The revenue section is deliberately candid: the CUPED point estimate is £100 per customer (about £332K across the base), but the confidence interval runs from −£55 to £255, so the figure is flagged as directional only because the test was powered for conversion, not revenue. The guardrail confirms no meaningful drop in order value. The four recommendations go beyond the verdict: roll out the email, keep a 5–10% holdout to keep measuring revenue, test discount depth next (5% vs 10% vs free shipping) to find the cheapest effective incentive, and run a pre-registered segment follow-up rather than fishing for subgroup effects.</p>
+                </div>
+            </div>
+          </div>
+
+          <!-- Result 10: Decision Reliability -->
+          <div class="fade-in">
+            <div class="glass-card">
+                <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--text-primary);">10. Decision Reliability Across 750 Simulated Experiments</h3>
+                <div class="result-image">
+                  <img src="assets/images/ab-test/10_decision_reliability.png"
+                      alt="Decision Reliability Table"
+                      style="max-width: 70%; height: auto; margin: 0 auto; display: block;">
+                </div>
+                <div class="result-description">
+                  <p><strong>Description:</strong> Decision reliability matrix showing how often the full pipeline (randomise, analyse, apply decision rules) reaches each verdict when rerun 150 times for each of five true-effect scenarios, 750 simulated experiments in total. With no real effect, the process ships only 4% of the time and mostly reports INCONCLUSIVE (76%). With a harmful −4pp change, it never ships (0%) and correctly blocks it 92% of the time. With a +5pp effect, it ships 77% of the time, close to the 80% power target, and with a strong +8pp effect it ships 99% of the time. For a marginal +2pp effect below the test's detection limit, it honestly reports INCONCLUSIVE 77% of the time rather than guessing. This evaluates the decision-making process itself rather than a single result, showing the framework is safe (it doesn't ship harm) and calibrated (its confidence matches its power).</p>
+                </div>
+            </div>
+          </div>
+
+          <!-- Result 11: CLI & Tests -->
+          <div class="fade-in">
+            <div class="glass-card">
+                <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--text-primary);">11. Automated Testing with GitHub Actions</h3>
+                <div class="result-image">
+                  <img src="assets/images/ab-test/11_github_actions.png"
+                      alt="GitHub Actions Test Runs"
+                      style="max-width: 70%; height: auto; margin: 0 auto; display: block;">
+                </div>
+                <div class="result-description">
+                  <p><strong>Description:</strong> GitHub Actions continuous integration runs for the project repository, showing all three commits passing the automated test suite with green checks. On every push, the workflow installs the package and runs 19 pytest unit tests across Python 3.10 and 3.12. The tests verify statistical correctness rather than just code execution: confidence interval coverage close to 95%, chi-square equal to z-squared, A/A false-positive rates near 5%, unbiased effect injection, sample-size formulas matching statsmodels, and peeking inflating false positives. The tests run on a synthetic dataset with the same structure as the real data, so they run in CI without downloading the dataset. The project is also packaged as an installable Python library with an abtest command-line tool that runs a full simulated experiment and prints the verdict in a few seconds.</p>
+                </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="fade-in" style="margin-top: 3rem;">
+        <div class="glass-card" style="margin-bottom: 3rem;">
+            <h2 style="font-size: 1.75rem; margin-bottom: 1rem; color: var(--text-primary);">Conclusion</h2>
+            <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 1rem;">
+              The win-back email raised the 91-day repurchase rate from 56.2% to 61.6%, a lift of 5.5 percentage points (95% CI: +2.1 to +8.8pp, p = 0.001), with no significant drop in average order value. The verdict is to ship, which translates to roughly 180 additional returning customers per quarter. Revenue per customer also rose, but its confidence interval still includes zero, so the recommendation includes keeping a 5–10% holdout after launch to measure the revenue impact over several quarters. The analysis also recovered the injected ground truth: both the true +5pp lift and the true −3% change in spend fall inside the estimated confidence intervals.
+            </p>
+            <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 1rem;">
+              The key methodological lesson is to choose a metric the test can actually detect. With a small, heavy-tailed customer base, revenue is too noisy to decide on, while repurchase rate is well powered. Techniques like CUPED (which removed 66% of revenue variance) and winsorisation recover sensitivity when the business needs a revenue answer. The project also showed that applying multiple-testing correction to the primary metric would have silently cut power from 80% to 67%, a subtle design error that is easy to make.
+            </p>
+            <p style="color: var(--text-secondary); line-height: 1.8;">
+              Rerunning the full pipeline across 750 simulated experiments confirmed the decision process is trustworthy: it never shipped a harmful change, shipped real effects at close to the target power, and honestly reported "inconclusive" when an effect was too small to detect. Future extensions include sequential testing with alpha spending, Bayesian analysis, a delta-method ratio test for average order value, and heterogeneous treatment effects across customer segments.
+            </p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <h3 class="footer-title">Let's Connect</h3>
+      <div class="contact-info">
+        <a href="mailto:alzahad200@gmail.com" class="contact-item">
+          <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+          </svg>
+          <span>alzahad200@gmail.com</span>
+        </a>
+        <a href="tel:+971565808407" class="contact-item">
+          <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/>
+          </svg>
+          <span>+971 56 580 8407</span>
+        </a>
+        <a href="https://linkedin.com/in/alzahad-nowshad" target="_blank" class="contact-item">
+          <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+          </svg>
+          <span>LinkedIn</span>
+        </a>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Alzahad Nowshad. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>
