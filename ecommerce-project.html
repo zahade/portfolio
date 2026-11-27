@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Alzahad Nowshad - E-Commerce Funnel & CRO Analysis Project">
+  <title>Alzahad Nowshad - E-Commerce Funnel &amp; CRO Analysis</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .project-hero { text-align: center; margin-bottom: 3rem; }
+    .project-header { display: inline-flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+    .project-icon-large { width: 60px; height: 60px; background: var(--gradient-accent); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 15px rgba(255, 0, 110, 0.3); }
+    .project-links { display: flex; gap: 1rem; justify-content: center; margin-top: 2rem; }
+    .results-grid { display: grid; gap: 3rem; margin-top: 2rem; }
+    .result-item { display: grid; gap: 1.5rem; }
+    .result-image { width: 100%; max-width: 900px; margin: 0 auto; border-radius: var(--radius-lg); border: 2px solid var(--glass-border); background: white; padding: 1rem; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); }
+    .result-image img { width: 100%; height: auto; display: block; border-radius: var(--radius-sm); }
+    .result-description { color: var(--text-secondary); line-height: 1.8; padding: 0 1rem; }
+    .metric-card { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin: 2rem 0; }
+    .metric-value { font-size: 2rem; font-weight: 700; background: var(--gradient-accent); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 0.5rem; }
+    .metric-label { font-size: 0.9rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+    .glass-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      transition: all 0.3s ease;
+    }
+    .glass-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 242, 0, 0.3);
+      box-shadow: 0 8px 30px rgba(255, 242, 0, 0.15);
+    }
+    .metric-item {
+      text-align: center;
+      padding: 1.5rem;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      transition: all 0.3s ease;
+    }
+    .metric-item:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 242, 0, 0.3);
+      box-shadow: 0 8px 30px rgba(255, 242, 0, 0.15);
+    }
+    .tech-tag {
+      padding: 0.5rem 1rem;
+      background: rgba(255, 242, 0, 0.1);
+      border: 1px solid var(--color-accent-magenta);
+      color: var(--color-accent-magenta);
+      border-radius: var(--radius-sm);
+      transition: all 0.3s ease;
+      display: inline-block;
+    }
+    .tech-tag:hover {
+      background: rgba(255, 242, 0, 0.2);
+      border-color: rgba(255, 242, 0, 0.5);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(255, 242, 0, 0.1);
+    }
+    .screenshot-placeholder {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      border-radius: var(--radius-lg);
+      border: 2px dashed var(--glass-border);
+      background: rgba(255,255,255,0.03);
+      padding: 3rem 1rem;
+      text-align: center;
+      color: var(--text-muted);
+    }
+    @media (max-width: 768px) { .result-description { padding: 0; } }
+  </style>
+</head>
+<body>
+  <div class="background-animation">
+    <div class="geometric-shape shape-1"></div>
+    <div class="geometric-shape shape-2"></div>
+    <div class="geometric-shape shape-3"></div>
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+  </div>
+  <nav>
+    <div class="nav-container">
+      <a href="index.html" class="logo">Alzahad</a>
+      <div class="menu-toggle"><span></span><span></span><span></span></div>
+      <ul class="nav-links">
+        <li><a href="index.html">About</a></li>
+        <li><a href="work-experience.html">Experience</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="skills.html">Skills</a></li>
+        <li><a href="certifications.html">Certifications</a></li>
+        <li><a href="resume.html">Resume</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main>
+    <div class="container">
+      <div class="project-hero fade-in">
+        <div class="project-header">
+          <div class="project-icon-large">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+              <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <path d="M16 10a4 4 0 01-8 0"/>
+            </svg>
+          </div>
+          <h1 class="section-title" style="margin: 0;">E-Commerce Funnel &amp; CRO Analysis</h1>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/zahade/ecommerce-funnel-analysis" target="_blank" class="btn btn-primary">
+            <span style="display: flex; align-items: center; gap: 0.5rem;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+              </svg>
+              View on GitHub
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <section class="fade-in">
+        <div class="glass-card" style="margin-bottom: 2rem;">
+          <h2 style="font-size: 1.75rem; margin-bottom: 1rem; color: var(--text-primary);">Project Objective</h2>
+          <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 1rem;">
+            The objective of this project was to perform an end-to-end exploratory analysis and conversion rate optimisation (CRO) audit on a real-world e-commerce dataset, mapping the complete customer journey from order placement to delivery. The business question: where are customers dropping off, which segments are worth targeting, and what concrete actions should the business take first?
+          </p>
+          <p style="color: var(--text-secondary); line-height: 1.8;">
+            Rather than relying on pre-built dashboards or aggregated views, all analysis is performed directly in SQL against raw event data using DuckDB — mirroring how a data analyst would work in a production environment against a data warehouse like BigQuery or Snowflake. The findings are framed as a prioritised CRO memo written for both technical and non-technical stakeholders.
+          </p>
+        </div>
+      </section>
+
+      <section class="fade-in">
+        <div class="glass-card" style="margin-bottom: 2rem;">
+          <h2 style="font-size: 1.75rem; margin-bottom: 1rem; color: var(--text-primary);">Project Description</h2>
+          <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 1rem;">
+            The dataset is the Olist Brazilian E-Commerce public dataset from Kaggle: 100,000+ real orders placed between 2016 and 2018 across 9 relational CSV files covering orders, customers, products, sellers, payments, reviews, and geolocation. All 9 files are loaded as DuckDB views, allowing the full SQL query surface — JOINs, CTEs, window functions, DATE_TRUNC, DATE_DIFF — to run in-process without a database server or cloud account.
+          </p>
+          <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 1rem;">
+            The analysis is structured across 10 sections. It opens with a dataset overview and status distribution, then maps the full purchase funnel from placed → approved → shipped → delivered, quantifying drop-off percentages at each stage. Category-level conversion and cancellation rates are analysed with multi-table JOINs, followed by a monthly revenue trend using DATE_TRUNC with a dual-axis chart. Customer segmentation uses RFM (Recency, Frequency, Monetary) with NTILE window functions to assign decile scores and label customers as Champions, Loyal, New, Potential Loyalists, At Risk, and Lost.
+          </p>
+          <p style="color: var(--text-secondary); line-height: 1.8;">
+            The analysis also measures delivery performance against estimated dates, bucketing late deliveries and correlating them with review scores using DATE_DIFF. Repeat purchase behaviour is quantified at the customer level, and top sellers are ranked by revenue and cancellation risk. The notebook closes with a CRO recommendations memo that translates every finding into a concrete, prioritised action with a testable hypothesis.
+          </p>
+        </div>
+      </section>
+
+      <section class="fade-in">
+        <h2 class="section-title">Key Achievements</h2>
+        <div class="metric-card">
+          <div class="metric-item"><div class="metric-value">100K+</div><div class="metric-label">Real Orders Analysed</div></div>
+          <div class="metric-item"><div class="metric-value">9</div><div class="metric-label">Relational Tables Joined</div></div>
+          <div class="metric-item"><div class="metric-value">6</div><div class="metric-label">RFM Customer Segments</div></div>
+          <div class="metric-item"><div class="metric-value">4</div><div class="metric-label">CRO Recommendations Delivered</div></div>
+          <div class="metric-item"><div class="metric-value">0</div><div class="metric-label">Cloud Accounts or Costs</div></div>
+          <div class="metric-item"><div class="metric-value">97%</div><div class="metric-label">One-Time Buyers Identified</div></div>
+        </div>
+      </section>
+
+      <section class="fade-in">
+        <div class="glass-card" style="margin-bottom: 3rem;">
+          <h2 style="font-size: 1.75rem; margin-bottom: 1.5rem; color: var(--text-primary);">Technologies &amp; Methods</h2>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">DuckDB</span>
+            <span class="tech-tag">Pandas</span>
+            <span class="tech-tag">Matplotlib</span>
+            <span class="tech-tag">Seaborn</span>
+            <span class="tech-tag">Jupyter Notebook</span>
+            <span class="tech-tag">SQL</span>
+            <span class="tech-tag">CTEs</span>
+            <span class="tech-tag">Window Functions</span>
+            <span class="tech-tag">RFM Segmentation</span>
+            <span class="tech-tag">Funnel Analysis</span>
+            <span class="tech-tag">Cohort Analysis</span>
+            <span class="tech-tag">CRO</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="fade-in">
+        <h2 class="section-title">Results &amp; Visualizations</h2>
+        <div class="results-grid">
+
+          <!-- Result 1: Dataset Overview -->
+          <div class="fade-in">
+            <div class="glass-card">
+              <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--text-primary);">1. Dataset Overview &amp; Status Distribution</h3>
+              <div class="result-image">
+                <img src="assets/images/ecommerce/01_dataset_overview.png"
+                    alt="Dataset Overview and Order Status Distribution"
+                    style="max-width: 100%; height: auto; margin: 0 auto; display: block;">
+              </div>
+              <div class="result-description">
+                <p><strong>Description:</strong> Order status distribution and top-level funnel counts for the 99,441 orders in the dataset. 97.02% of orders (96,478) were delivered, 1.11% were still in the shipped state, and only 0.63% (625 orders) were cancelled, with a further 0.61% marked unavailable. The funnel summary below it shows near-perfect progression through each stage: 99.8% of placed orders were approved, 98.4% of approved orders were shipped, and 98.8% of shipped orders were delivered, with an overall cancellation rate of 0.6%. This establishes that fulfilment is healthy at the platform level, so the CRO opportunities in the rest of the analysis come from customer behaviour, delivery timing and category-level variance rather than from a broken checkout or fulfilment pipeline.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Result 2: Purchase Funnel -->
+          <div class="fade-in">
+            <div class="glass-card">
+              <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--text-primary);">2. Purchase Funnel — Drop-off Analysis</h3>
+              <div class="result-image">
+                <img src="assets/images/ecommerce/02_funnel_analysis.png"
+                    alt="Purchase Funnel Drop-off Chart"
+                    style="max-width: 100%; height: auto; margin: 0 auto; display: block;">
+              </div>
+              <div class="result-description">
+                <p><strong>Description:</strong> Horizontal bar chart of the purchase funnel: 99,441 orders placed, 99,281 approved (-0.2%), 97,658 shipped (-1.6%) and 96,476 delivered (-1.2%). The largest drop is between approval and shipping, which is where seller handling time and stock availability matter, but every stage retains more than 98% of orders. The funnel is healthy end to end, so the growth levers are not in checkout or fulfilment. They sit in delivery timing, which affects reviews, and in getting customers to come back.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Result 3: Category Conversion -->
+          <div class="fade-in">
+            <div class="glass-card">
+              <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--text-primary);">3. Conversion &amp; Cancellation Rate by Category</h3>
+              <div class="result-image">
+                <img src="assets/images/ecommerce/03_category_conversion.png"
+                    alt="Category Conversion and Cancellation Rates"
+                    style="max-width: 100%; height: auto; margin: 0 auto; display: block;">
+              </div>
+              <div class="result-description">
+                <p><strong>Description:</strong> Top 20 categories by revenue, led by health_beauty (R$1.26M), watches_gifts (R$1.21M) and bed_bath_table (R$1.04M). Delivery rates sit in a tight 96.7%-98.7% band and cancellation rates range from 0.0% to 1.3%, against a platform average of 0.6%. The highest are musical_instruments and small_appliances (1.3%, roughly 2x the average) and toys (0.8%). The takeaway is that cancellations are low and fairly uniform, so fulfilment is not the main revenue leak. The few higher-cancel categories are worth a stock-availability check but are a medium-to-low priority.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Result 4: Revenue Trend -->
+          <div class="fade-in">
+            <div class="glass-card">
+              <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--text-primary);">4. Monthly Revenue &amp; Order Volume Trend</h3>
+              <div class="result-image">
+                <img src="assets/images/ecommerce/04_revenue_trend.png"
+                    alt="Monthly Revenue and Order Volume Trend"
+                    style="max-width: 100%; height: auto; margin: 0 auto; display: block;">
+              </div>
+              <div class="result-description">
+                <p><strong>Description:</strong> Dual-axis chart of monthly gross revenue (bars) and order count (line) from January 2017 to August 2018. Monthly revenue grows from about R$140K to a peak above R$1.1M in November 2017, when orders spike to roughly 7,400 (the Black Friday effect). It then settles at a R$1.0M-1.15M plateau through mid-2018. Order volume and revenue move together, so growth came from more orders rather than higher basket values, which points to acquisition-driven growth and reinforces the need for retention.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Result 5: RFM Segmentation -->
+          <div class="fade-in">
+            <div class="glass-card">
+              <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--text-primary);">5. RFM Customer Segmentation</h3>
+              <div class="result-image">
+                <img src="assets/images/ecommerce/05_rfm_segments.png"
+                    alt="RFM Customer Segmentation Chart"
+                    style="max-width: 100%; height: auto; margin: 0 auto; display: block;">
+              </div>
+              <div class="result-description">
+                <p><strong>Description:</strong> Customers (unique people, not orders) split into six RFM segments using NTILE window functions for Recency and Monetary, and fixed bands for Frequency because most customers have a single order. Lost customers are the largest group (36,965, 39% of customers, average 429 days since last order) and hold the most historical revenue (R$6.0M, 38%). Loyal Customers (12,353) contribute R$4.3M (27%) and Potential Loyalists (18,533) R$2.8M (18%). Champions are rare (479 customers, 1.4% of revenue) and average 2.5 orders and R$460 spend. At Risk is small (700 customers) but has repeat history (2.02 orders, R$226 average spend). The segment mix shows how much value sits with customers who bought once and never returned.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Result 6: Delivery Performance -->
+          <div class="fade-in">
+            <div class="glass-card">
+              <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--text-primary);">6. Delivery Performance vs. Customer Satisfaction</h3>
+              <div class="result-image">
+                <img src="assets/images/ecommerce/06_delivery_performance.png"
+                    alt="Delivery Performance vs Review Score"
+                    style="max-width: 100%; height: auto; margin: 0 auto; display: block;">
+              </div>
+              <div class="result-description">
+                <p><strong>Description:</strong> Average review score by delivery timeliness: orders delivered on time or early (93.4% of orders) average 4.29, slightly late orders (1-3 days) fall to 3.29, late orders (4-7 days) to 2.10, and very late orders (7+ days) to 1.68. A delay of even a few days costs a full review point, and a week or more roughly erases satisfaction. With 6.6% of orders arriving late, this is the clearest and most actionable finding in the analysis: reviews drive conversion for future buyers and seller ranking.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Result 7: Repeat Purchase -->
+          <div class="fade-in">
+            <div class="glass-card">
+              <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--text-primary);">7. Repeat Purchase Analysis</h3>
+              <div class="result-image">
+                <img src="assets/images/ecommerce/07_repeat_purchase.png"
+                    alt="Repeat Purchase Distribution"
+                    style="max-width: 100%; height: auto; margin: 0 auto; display: block;">
+              </div>
+              <div class="result-description">
+                <p><strong>Description:</strong> Orders per unique customer: 96.96% (92,102) placed exactly one order, 2.79% (2,652) placed two, 0.20% (188) three, 0.05% (43) four to six, and 0.01% (5) seven or more. Only about 3% of customers ever come back. The analysis uses customer_unique_id, because Olist's customer_id changes with every order and would have wrongly shown 100% one-time buyers. With repeat purchase this low, the business depends almost entirely on paid acquisition, so even a small lift in repeat rate (for example from 3% to 4%) would have a large effect on lifetime value.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Result 8: Seller Ranking -->
+          <div class="fade-in">
+            <div class="glass-card">
+              <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--text-primary);">8. Top Seller Ranking by Revenue &amp; Cancellation Risk</h3>
+              <div class="result-image">
+                <img src="assets/images/ecommerce/08_seller_ranking.png"
+                    alt="Seller Ranking Table"
+                    style="max-width: 100%; height: auto; margin: 0 auto; display: block;">
+              </div>
+              <div class="result-description">
+                <p><strong>Description:</strong> Top 20 sellers by revenue, with order counts from 166 to 1,838 and revenue up to R$228K for the top seller. Cancellation rates are very low (0.0%-1.2%), but review scores vary more widely, from 3.35 to 4.43, with several high-volume sellers in Sao Paulo at or below 3.9. Strong top-line revenue is not the same as customer satisfaction, so sellers should be monitored on review score and late-delivery rate, not only revenue.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Result 9: CRO Recommendations -->
+          <div class="fade-in">
+            <div class="glass-card">
+              <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--text-primary);">9. CRO Recommendations Memo</h3>
+              <div class="result-image">
+                <img src="assets/images/ecommerce/09_cro_recommendations.png"
+                    alt="CRO Recommendations"
+                    style="max-width: 70%; height: auto; margin: 0 auto; display: block;">
+              </div>
+              <div class="result-description">
+                <p><strong>Description:</strong> The CRO recommendations memo from the notebook, translating each finding into a prioritised action. The two high-priority items are a post-purchase email sequence (Day 3, 7 and 14) to lift repeat purchases, and showing a guaranteed delivery date at checkout, backed by the review-score drop from 4.29 to 1.68 for very late orders. Medium priority are a win-back campaign for At Risk and Lost segments and a stock-availability test for the few categories with above-average cancellations. Each recommendation has a testable hypothesis and a primary KPI.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="fade-in" style="margin-top: 3rem;">
+        <div class="glass-card" style="margin-bottom: 3rem;">
+          <h2 style="font-size: 1.75rem; margin-bottom: 1rem; color: var(--text-primary);">Conclusion</h2>
+          <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 1rem;">
+            The analysis of 100,000+ orders across the Olist e-commerce platform showed a healthy fulfilment pipeline (97% delivered, 0.6% cancelled, over 98% retention at every funnel stage) but two clear CRO opportunities: a direct and steep drop in review scores when deliveries are late (4.29 on time versus 1.68 when 7+ days late), and a retention gap, with 96.96% of customers never placing a second order. Cancellation rates are low and fairly uniform across categories, so they are a lower priority than delivery timing and repeat purchase.
+          </p>
+          <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 1rem;">
+            The RFM segmentation demonstrated that NTILE window functions can build a robust customer ranking model using only SQL — no Python libraries or external tools required. The delivery performance analysis showed that combining DATE_DIFF bucketing with review score aggregation is an effective method for quantifying the revenue impact of operational failures.
+          </p>
+          <p style="color: var(--text-secondary); line-height: 1.8;">
+            The key methodological lesson is that DuckDB enables the full BigQuery or Snowflake SQL surface — CTEs, window functions, multi-table JOINs, DATE_TRUNC, DATE_DIFF — to run locally against raw CSV files at no cost and with no infrastructure. Future extensions include building a cohort retention matrix, calculating customer LTV by acquisition channel, and validating the category cancellation hypothesis with a simulated A/B test.
+          </p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <h3 class="footer-title">Let's Connect</h3>
+      <div class="contact-info">
+        <a href="mailto:alzahad200@gmail.com" class="contact-item">
+          <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+          </svg>
+          <span>alzahad200@gmail.com</span>
+        </a>
+        <a href="tel:+971565808407" class="contact-item">
+          <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/>
+          </svg>
+          <span>+971 56 580 8407</span>
+        </a>
+        <a href="https://linkedin.com/in/alzahad-nowshad" target="_blank" class="contact-item">
+          <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+          </svg>
+          <span>LinkedIn</span>
+        </a>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Alzahad Nowshad. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>
