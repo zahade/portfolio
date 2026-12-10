@@ -137,7 +137,7 @@
             The data is Google's public GA4 sample e-commerce dataset from the Google Merchandise Store, covering November 2020 to January 2021 as raw event-level tables in BigQuery. The queries use GA4's nested schema directly (<code>traffic_source</code>, <code>device</code> and <code>ecommerce</code> record fields), wildcard tables with date filtering, and distinct-user counts per event. Everything runs in the free BigQuery sandbox, with each query scanning roughly 140 MB.
           </p>
           <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 1rem;">
-            Four SQL files produce the overall funnel, the funnel by acquisition channel, the funnel by device, and orders and revenue by channel. A Python script authenticates with OAuth, runs each query through the BigQuery client library, calculates step conversion, drop-off, purchase rate, average order value and revenue per user with Pandas, and writes CSV files and charts with Matplotlib.
+            Four SQL files produce the overall funnel, the funnel by acquisition channel, the funnel by device, and orders and revenue by channel. A Python script authenticates with OAuth, runs each query through the BigQuery client library, calculates step conversion, drop-off, purchase rate, average order value and revenue per user with Pandas, and writes CSV files and charts with Matplotlib. The results are also presented in an interactive Looker Studio dashboard built on BigQuery custom queries.
           </p>
           <p style="color: var(--text-secondary); line-height: 1.8;">
             The analysis is open about its limits. Funnel counts are unique users per event rather than a strict sequence, channel is first-touch, the dataset is obfuscated and three months long, and it contains no ad cost data, so cost per acquisition and ROAS are deliberately not claimed. The original plan was to pull the same data through the GA4 Data API, but Google blocks API access to the demo property, so the project moved to the BigQuery export of the same store, which also made it more SQL-focused.
@@ -167,6 +167,7 @@
             <span class="tech-tag">Python</span>
             <span class="tech-tag">Pandas</span>
             <span class="tech-tag">Matplotlib</span>
+            <span class="tech-tag">Looker Studio</span>
             <span class="tech-tag">OAuth 2.0</span>
             <span class="tech-tag">Funnel Analysis</span>
             <span class="tech-tag">Channel Attribution</span>
@@ -269,10 +270,27 @@
             </div>
           </div>
 
+          
           <!-- Result 7 -->
           <div class="fade-in">
             <div class="glass-card">
-              <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--text-primary);">7. Prioritised CRO Recommendations</h3>
+              <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--text-primary);">7. Interactive Looker Studio Dashboard</h3>
+              <div class="result-image">
+                <img src="assets/images/ga4/07_looker_dashboard.png"
+                    alt="Looker Studio dashboard of the GA4 e-commerce funnel"
+                    style="max-width: 100%; height: auto; margin: 0 auto; display: block;">
+              </div>
+              <div class="result-description">
+                <p><strong>Description:</strong> A Looker Studio dashboard connected to BigQuery through custom SQL queries. Three scorecards show the headline numbers (267,116 users, 4,419 purchasers, 1.65% purchase rate), a bar chart shows the five funnel stages for desktop, mobile and tablet, a table compares acquisition channels on purchase rate and checkout completion, and a column chart compares devices. Separate data sources keep each view exact, because mixing channel and device in one query double counts users who appear in both groups, which was caught and fixed while building it. The dashboard is live and can be opened from the button below.</p>
+                <p style="margin-top: 1rem;"><a href="https://datastudio.google.com/reporting/6a51e965-e77e-44aa-a266-f2d2aa48594f" target="_blank" rel="noopener" class="btn btn-primary">Open Live Dashboard</a></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Result 8 -->
+          <div class="fade-in">
+            <div class="glass-card">
+              <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--text-primary);">8. Prioritised CRO Recommendations</h3>
               <div style="overflow-x: auto;">
                 <table style="width: 100%; border-collapse: collapse; color: var(--text-secondary); line-height: 1.6; font-size: 0.95rem;">
                   <thead>
